@@ -1,0 +1,41 @@
+/* ============================================================
+   SITE SETTINGS — edit this one file for phone, hours, season,
+   Google review links, and (later) the Square ordering URL.
+
+   After you change something here, save the file and refresh
+   the website. Both pages read these settings.
+   ============================================================ */
+
+window.SITE = {
+  /* Phone for calls and texts */
+  phoneDisplay: "(406) 250-4383",
+  phoneTel: "tel:+14062504383",
+  phoneSms: "sms:+14062504383",
+
+  /* Where we are, all summer */
+  address: "3186 MT-83, Seeley Lake, MT 59868",
+  addressShort: "3186 MT-83, Seeley Lake, MT",
+
+  /* Hours and season — keep these loose and easy to update */
+  hours: "9am to 9pm daily",
+  hoursNote: "We're occasionally closed a Tuesday or Wednesday.",
+  season: "Early June to mid-September",
+
+  /* Google listing. Swap either URL later if you get a direct
+     "write a review" link. Keep them in this one place. */
+  googleReviewsUrl: "https://www.google.com/maps?cid=14059942421423517670",
+  googleLeaveReviewUrl: "https://www.google.com/maps?cid=14059942421423517670",
+  googleListingName: "For the Love of Food Trailer",
+
+  /* Directions and embedded map */
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=3186+MT-83%2C+Seeley+Lake%2C+MT+59868",
+  mapEmbedUrl: "https://www.google.com/maps?q=3186+MT-83,+Seeley+Lake,+MT+59868&output=embed",
+
+  /* ONLINE ORDERING
+     Leave this blank for now. Call and Text buttons will show.
+     When Square Online is ready, paste the full ordering URL
+     between the quotes, for example:
+     squareOrderUrl: "https://thebigredtrailer.square.site",
+     The Call / Text buttons will switch to that Square link. */
+  squareOrderUrl: ""
+};

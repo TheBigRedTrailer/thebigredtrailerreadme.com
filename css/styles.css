@@ -1,0 +1,1401 @@
+/* ============================================================
+   The Big Red Trailer — shared styles
+   Brand: red #C8102E / #9B0B22 / #E8294A, near-black, warm white, cream
+   Fonts: Playfair Display, Bebas Neue, Lato
+   ============================================================ */
+
+:root {
+  --red: #C8102E;
+  --red-dark: #9B0B22;
+  --red-light: #E8294A;
+  --black: #0F0F0F;
+  --black-mid: #1C1C1C;
+  --black-soft: #2A2A2A;
+  --white: #FFFFFF;
+  --white-warm: #F9F5F0;
+  --cream: #F2EBE0;
+  --text-dark: #1A1A1A;
+  --text-mid: #444444;
+  --text-soft: #5C534C;
+  --star: #9B0B22;
+  --nav-h: 4.5rem;
+  --announce-h: 0px;
+  --focus: 0 0 0 3px rgba(200, 16, 46, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white-warm);
+  color: var(--text-dark);
+  font-family: "Lato", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--red-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 300;
+  background: var(--red);
+  color: var(--white);
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Announcement bar ---------- */
+.announcement-bar {
+  background: var(--red-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.announcement-bar[hidden] {
+  display: none !important;
+}
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249, 245, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(200, 16, 46, 0.15);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.nav-logo-badge {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nav-logo-badge img {
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-logo-main {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dark);
+}
+
+.nav-logo-main span {
+  color: var(--red);
+}
+
+.nav-logo-sub {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--red-dark);
+  letter-spacing: 0.03em;
+  margin-top: 0.2rem;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(26, 26, 26, 0.2);
+  background: var(--white);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-dark);
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before { top: -6px; }
+.nav-toggle-bars::after { top: 6px; }
+
+.nav-panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--white-warm);
+  border-bottom: 1px solid rgba(200, 16, 46, 0.15);
+  padding: 0.5rem 1.1rem 1.1rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.nav-panel.is-open {
+  display: block;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-links a {
+  display: block;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.75rem 0.2rem;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--red);
+}
+
+.nav-cta {
+  background: var(--red);
+  color: var(--white) !important;
+  padding: 0.75rem 1.1rem !important;
+  border-radius: 2px;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+.nav-cta:hover {
+  background: var(--red-dark);
+}
+
+.nav-review {
+  font-size: 0.9rem !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  color: var(--red-dark) !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-outline-dark,
+.btn-white,
+.btn-primary-dark,
+.btn-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-family: "Lato", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 0.95rem 1.4rem;
+  min-height: 48px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+}
+
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: var(--white);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-outline-dark {
+  border-color: rgba(26, 26, 26, 0.35);
+  color: var(--text-dark);
+  background: transparent;
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--red-dark);
+}
+
+.btn-white:hover {
+  background: var(--cream);
+}
+
+.btn-primary-dark {
+  background: var(--text-dark);
+  color: var(--white);
+}
+
+.btn-primary-dark:hover {
+  background: var(--red-dark);
+}
+
+.btn-review {
+  background: var(--red);
+  color: var(--white);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.btn-review:hover {
+  background: var(--red-dark);
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.order-actions .btn-primary,
+.order-actions .btn-outline,
+.order-actions .btn-outline-dark,
+.order-actions .btn-white {
+  flex: 1 1 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: calc(100svh - 4.5rem);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--white);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15, 15, 15, 0.38), rgba(15, 15, 15, 0.78));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 5.5rem 1.25rem 2.4rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3.4rem, 14vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 span {
+  color: #ffd0d7;
+}
+
+.hero-business-name {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--white);
+  margin-top: 0.55rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--red-light);
+  margin: 1.2rem auto;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-place {
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 1.4rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero .order-actions {
+  justify-content: center;
+  margin-bottom: 1.3rem;
+}
+
+.hero-facts {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--white);
+  font-size: 0.98rem;
+  margin-bottom: 1.1rem;
+}
+
+.hero-facts strong {
+  font-weight: 700;
+}
+
+.hero-review-link {
+  display: inline-block;
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.hero-review-link:hover {
+  color: #ffd0d7;
+}
+
+/* ---------- Shared section bits ---------- */
+.section-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.section-label::after {
+  content: "";
+  flex: 0 0 40px;
+  height: 1px;
+  background: var(--red);
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Hook ---------- */
+.hook {
+  background: var(--cream);
+  padding: 4.5rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hook::before {
+  content: '"';
+  position: absolute;
+  top: -1rem;
+  left: 0.6rem;
+  font-family: "Playfair Display", serif;
+  font-size: 10rem;
+  color: var(--red);
+  opacity: 0.08;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hook-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hook h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.3rem;
+}
+
+.hook h2 em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.hook p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+  margin-bottom: 1.1rem;
+}
+
+.hook-link {
+  color: var(--red-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.hook-link:hover {
+  gap: 0.85rem;
+}
+
+/* ---------- Menu ---------- */
+.menu-preview {
+  background: var(--white-warm);
+  padding: 4.5rem 1.25rem;
+}
+
+.menu-preview h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.menu-preview .sub-note {
+  font-size: 1rem;
+  color: var(--text-soft);
+  font-style: italic;
+  margin-bottom: 2.4rem;
+}
+
+.menu-category {
+  margin-bottom: 2.6rem;
+}
+
+.menu-category-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.menu-category-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.1em;
+}
+
+.menu-category-line {
+  display: none;
+}
+
+.menu-category-count {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 1px;
+}
+
+.menu-grid--single {
+  max-width: 520px;
+}
+
+.menu-item {
+  background: var(--white);
+  padding: 1.4rem 1.2rem 1.3rem;
+  position: relative;
+}
+
+.menu-item-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  border: 1px solid var(--red);
+  padding: 0.2rem 0.55rem;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+}
+
+.menu-item-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  line-height: 1.2;
+  padding-right: 3.2rem;
+}
+
+.menu-item-desc {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.menu-item-toppings {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.menu-item-toppings strong {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text-dark);
+}
+
+.menu-item-price,
+.drink-price {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.15rem;
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--red-dark);
+  letter-spacing: 0.02em;
+}
+
+.menu-addon-bar {
+  background: var(--cream);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  border-top: none;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 1.4rem;
+}
+
+.menu-addon-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  font-weight: 700;
+}
+
+.menu-addon-item {
+  font-size: 1rem;
+  color: var(--text-mid);
+}
+
+.menu-addon-item span {
+  font-weight: 600;
+  color: var(--red-dark);
+}
+
+.drinks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+}
+
+.drink-item {
+  background: var(--black);
+  padding: 1.2rem 1.15rem;
+  position: relative;
+}
+
+.drink-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+  padding-right: 2.6rem;
+}
+
+.drink-note {
+  font-size: 0.95rem;
+  color: #f2ebe0;
+  font-style: italic;
+}
+
+.drink-price {
+  color: #ffd0d7;
+  top: 1.2rem;
+}
+
+.menu-order {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+
+.menu-order p {
+  margin-bottom: 1rem;
+  color: var(--text-mid);
+}
+
+.menu-order .order-actions {
+  justify-content: center;
+}
+
+/* ---------- Reviews ---------- */
+.reviews {
+  background: var(--cream);
+  padding: 4.5rem 1.25rem;
+}
+
+.reviews h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.reviews h2 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.reviews-rating {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.4rem;
+}
+
+.reviews-google-name {
+  color: var(--text-mid);
+  margin-bottom: 1.2rem;
+}
+
+.reviews-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+
+.reviews-all {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.review-card {
+  background: var(--white);
+  padding: 1.3rem 1.2rem 1.2rem;
+  border-top: 3px solid var(--red);
+}
+
+.review-stars {
+  color: var(--star);
+  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+  margin-bottom: 0.7rem;
+}
+
+.review-text {
+  color: var(--text-dark);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin-bottom: 0.9rem;
+}
+
+.review-name {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.reviews-foot {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+/* ---------- Team ---------- */
+.team {
+  background: var(--white-warm);
+  padding: 4.5rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  margin-bottom: 0.4rem;
+}
+
+.team h2 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.team-sub {
+  color: var(--text-mid);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.team-card {
+  position: relative;
+  background: var(--white);
+  padding: 1.3rem;
+}
+
+.team-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4rem;
+  color: white;
+}
+
+.team-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.team-role {
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.team-bio {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  background: var(--cream);
+  padding: 4.5rem 1.25rem;
+}
+
+.faq h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  margin-bottom: 1.4rem;
+}
+
+.faq h2 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.faq-list {
+  max-width: 760px;
+}
+
+.faq details {
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+  background: transparent;
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1.05rem 2rem 1.05rem 0;
+  position: relative;
+  color: var(--text-dark);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--red-dark);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  color: var(--text-mid);
+  padding: 0 0 1.1rem;
+  line-height: 1.7;
+}
+
+.faq-more {
+  margin-top: 1.5rem;
+  color: var(--text-mid);
+}
+
+.faq-more a {
+  font-weight: 700;
+}
+
+/* ---------- Find us ---------- */
+.find-us {
+  background: var(--red);
+  padding: 4.5rem 1.25rem;
+  color: var(--white);
+}
+
+.find-us h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+}
+
+.find-us-sub {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+}
+
+.find-us-grid {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.find-us-details {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.find-us-details dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.find-us-details dd {
+  font-size: 1.05rem;
+}
+
+.find-us a {
+  color: var(--white);
+}
+
+.find-us .btn-white {
+  color: var(--red-dark);
+}
+
+.find-us .order-actions .btn-white,
+.find-us .order-actions .btn-outline {
+  flex: 1 1 100%;
+}
+
+.map-wrap {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 280px;
+  border: 0;
+  display: block;
+}
+
+.find-us .order-actions {
+  margin-top: 0.4rem;
+}
+
+.find-us .btn-outline {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Story page ---------- */
+.story-hero {
+  background: var(--white-warm);
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+.story-hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.story-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 1.3rem;
+}
+
+.story-hero h1 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.story-lead {
+  font-size: 1.15rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 620px;
+}
+
+.story-body {
+  background: var(--cream);
+  padding: 3.5rem 1.25rem 4.5rem;
+}
+
+.story-body-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.story-pull {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-style: italic;
+  color: var(--red-dark);
+  line-height: 1.4;
+  border-left: 4px solid var(--red);
+  padding-left: 1.2rem;
+  margin: 2.4rem 0;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  margin-bottom: 1.2rem;
+}
+
+.story-chapter {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dark);
+  margin: 2.6rem 0 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.story-chapter::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.story-chapter span {
+  color: var(--red);
+  font-size: 0.9em;
+}
+
+.story-close {
+  margin: 2.6rem 0 2rem;
+  padding: 1.8rem 0;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.story-close p {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.5;
+}
+
+.story-close strong {
+  color: var(--red);
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--text-dark);
+  padding: 3rem 1.25rem 2rem;
+  text-align: center;
+  border-top: 3px solid var(--red);
+  color: var(--white);
+}
+
+.footer-logo {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.footer-logo a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #ffd0d7;
+}
+
+.footer-tagline {
+  font-size: 0.95rem;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.footer-contact {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.2rem;
+  color: var(--cream);
+}
+
+.footer-contact a {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 1.3rem;
+}
+
+.footer-nav a {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .order-actions .btn-primary,
+  .order-actions .btn-outline,
+  .order-actions .btn-outline-dark,
+  .order-actions .btn-white {
+    flex: 1 1 10rem;
+  }
+
+  .hero {
+    align-items: center;
+  }
+
+  .hero-content {
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 1.4rem;
+  }
+
+  .hook,
+  .menu-preview,
+  .reviews,
+  .team,
+  .faq,
+  .find-us,
+  .story-body {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .story-hero {
+    padding: 5.5rem 2rem 4.5rem;
+  }
+
+  .menu-category-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .menu-category-line {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-grid--two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .drinks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .find-us-grid {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .map-wrap iframe {
+    height: 340px;
+  }
+
+  .menu-addon-bar {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .nav {
+    padding: 0.85rem 2rem;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-panel {
+    display: block;
+    position: static;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .nav-links a {
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .nav-review {
+    font-size: 0.88rem !important;
+  }
+
+  .nav-cta {
+    margin-top: 0;
+    padding: 0.65rem 1rem !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .review-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
