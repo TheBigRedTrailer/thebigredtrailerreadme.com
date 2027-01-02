@@ -543,8 +543,18 @@ a {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
-.season-closed .hero-menu-link {
+.season-closed .hero-menu-link,
+.season-closed .nav-order-btn,
+.season-closed .section-order,
+.nav-order-btn[hidden],
+.section-order[hidden] {
   display: none;
+}
+
+@media (min-width: 1180px) {
+  .season-closed .nav-cta-item {
+    display: none;
+  }
 }
 
 .hero-actions {

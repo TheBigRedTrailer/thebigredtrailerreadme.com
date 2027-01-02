@@ -22,8 +22,10 @@ window.SITE = {
   season: "Early June to mid-September",
 
   /* OFF-SEASON SWITCH
-     true  = closed for winter. Order buttons become "See the Menu",
-             menu cards say "Opens in June" and do not open Square.
+     true  = closed for winter. Hero Order becomes "See the Menu".
+             The menu-intro button and the header order buttons hide,
+             because the nav already has a Menu link.
+             Menu cards say "Opens in June" and do not open Square.
      false = open for the season. Order buttons and Square links come back.
      On opening day, set seasonClosed to false and save this file. */
   seasonClosed: true,

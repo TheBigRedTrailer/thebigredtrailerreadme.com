@@ -2,6 +2,7 @@
 (function () {
   var site = window.SITE || {};
   var closed = site.seasonClosed === true;
+  var seasonClicksBound = false;
 
   function menuHref() {
     return document.getElementById("menu") ? "#menu" : "/#menu";
@@ -54,6 +55,10 @@
         : "Open daily 9am–8pm · Seeley Lake, MT-83";
     }
 
+    document.querySelectorAll("[data-hide-when-closed]").forEach(function (el) {
+      el.hidden = closed;
+    });
+
     document.querySelectorAll("[data-order]").forEach(function (el) {
       if (closed) {
         el.textContent = el.getAttribute("data-closed-label") || "See the Menu";
@@ -89,11 +94,14 @@
       }
     });
 
-    document.addEventListener("click", function (event) {
-      if (!closed) return;
-      var link = event.target.closest("[data-square-link], [data-drinks-order]");
-      if (link) event.preventDefault();
-    });
+    if (!seasonClicksBound) {
+      seasonClicksBound = true;
+      document.addEventListener("click", function (event) {
+        if (!closed) return;
+        var link = event.target.closest("[data-square-link], [data-drinks-order]");
+        if (link) event.preventDefault();
+      });
+    }
 
     document.querySelectorAll("[data-drinks-order]").forEach(function (link) {
       if (closed) {
@@ -142,6 +150,7 @@
         slot.replaceWith(source);
         showAnnouncement(source);
         applyConfig();
+        applySeason();
       })
       .catch(function () {});
   }
