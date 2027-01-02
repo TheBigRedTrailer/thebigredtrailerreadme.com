@@ -59,6 +59,39 @@
       el.hidden = closed;
     });
 
+    var minutes = site.prepMinutes || 15;
+    function withMinutes(template, fallback) {
+      return String(template || fallback).replace(/\{minutes\}/g, minutes);
+    }
+
+    document.querySelectorAll("[data-order-ahead]").forEach(function (el) {
+      el.hidden = false;
+      el.textContent = closed
+        ? withMinutes(
+            site.orderAheadClosedLine,
+            "Passing through this summer? Order ahead and it'll be hot and ready in about {minutes} minutes."
+          )
+        : withMinutes(
+            site.orderAheadLine,
+            "Passing through? Order ahead and it'll be hot and ready in about {minutes} minutes."
+          );
+    });
+
+    document.querySelectorAll("[data-order-ahead-callout]").forEach(function (el) {
+      el.hidden = false;
+    });
+    document.querySelectorAll("[data-order-ahead-menu]").forEach(function (el) {
+      el.textContent = closed
+        ? withMinutes(
+            site.orderAheadClosedMenuLine,
+            "Online ordering opens in June. Order ahead and pick up at the window in about {minutes} minutes."
+          )
+        : withMinutes(
+            site.orderAheadMenuLine,
+            "Skip the line: order online, pick up at the window in about {minutes} minutes."
+          );
+    });
+
     document.querySelectorAll("[data-order]").forEach(function (el) {
       if (closed) {
         el.textContent = el.getAttribute("data-closed-label") || "See the Menu";
