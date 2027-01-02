@@ -51,8 +51,8 @@
     var status = document.querySelector("[data-season-status]");
     if (status) {
       status.textContent = closed
-        ? "Closed for winter · " + (site.reopenText || "Back in June 2027") + " · Seeley Lake, MT-83"
-        : "Open daily 9am–8pm · Seeley Lake, MT-83";
+        ? "Closed for winter · " + (site.reopenText || "Back in June 2027")
+        : "Open daily 9am–8pm";
     }
 
     document.querySelectorAll("[data-hide-when-closed]").forEach(function (el) {
@@ -184,8 +184,59 @@
     });
   }
 
+  function categoryForHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return null;
+    var target = document.getElementById(id);
+    if (!target) return null;
+    if (target.matches("details.menu-category")) return target;
+    return target.closest("details.menu-category");
+  }
+
+  function scrollToCategory(details) {
+    var header = document.querySelector(".site-header");
+    var offset = (header ? header.getBoundingClientRect().height : 72) + 12;
+    var top = details.getBoundingClientRect().top + window.scrollY - offset;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function openMenuCategory(details, shouldScroll) {
+    if (!details) return;
+    details.open = true;
+    if (shouldScroll) scrollToCategory(details);
+  }
+
+  function setupMenuCategories() {
+    var jumps = document.querySelector(".menu-jumps");
+    if (jumps) {
+      jumps.querySelectorAll("a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          var details = document.getElementById(link.getAttribute("href").slice(1));
+          if (!details || !details.matches("details.menu-category")) return;
+          event.preventDefault();
+          if (history.pushState) history.pushState(null, "", link.getAttribute("href"));
+          else location.hash = link.getAttribute("href");
+          openMenuCategory(details, true);
+        });
+      });
+    }
+
+    function openFromHash() {
+      openMenuCategory(categoryForHash(), true);
+    }
+
+    openFromHash();
+    window.addEventListener("hashchange", function () {
+      var details = categoryForHash();
+      if (!details) return;
+      openMenuCategory(details, true);
+    });
+  }
+
   applyConfig();
   applySeason();
   setupAnnouncement();
   setupNav();
+  setupMenuCategories();
 })();
