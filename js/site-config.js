@@ -31,6 +31,15 @@ window.SITE = {
   seasonClosed: true,
   reopenText: "Back in June 2027",
 
+  /* ORDER AHEAD
+     Shown in both seasons. {minutes} is replaced with prepMinutes.
+     Closed lines are used while seasonClosed is true. */
+  prepMinutes: 15,
+  orderAheadLine: "Passing through? Order ahead and it'll be hot and ready in about {minutes} minutes.",
+  orderAheadMenuLine: "Skip the line: order online, pick up at the window in about {minutes} minutes.",
+  orderAheadClosedLine: "Passing through this summer? Order ahead and it'll be hot and ready in about {minutes} minutes.",
+  orderAheadClosedMenuLine: "Online ordering opens in June. Order ahead and pick up at the window in about {minutes} minutes.",
+
   /* Google listing. Swap either URL later if you get a direct
      "write a review" link. Keep them in this one place. */
   googleReviewsUrl: "https://www.google.com/maps?cid=14059942421423517670",

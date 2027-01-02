@@ -509,8 +509,23 @@ a {
   font-size: 1.05rem;
   color: var(--white);
   font-weight: 700;
-  margin: 1.35rem 0 1.55rem;
+  margin: 1.35rem 0 0.85rem;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-order-ahead {
+  max-width: 28rem;
+  margin: 0 auto 0.95rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--white);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-order-ahead[hidden],
+.order-ahead-callout[hidden] {
+  display: none;
 }
 
 .hero-rating {
@@ -523,8 +538,10 @@ a {
 
 .season-closed .nav-order-btn,
 .season-closed .section-order,
+.season-closed .order-ahead-callout .btn-primary,
 .nav-order-btn[hidden],
-.section-order[hidden] {
+.section-order[hidden],
+.order-ahead-callout .btn-primary[hidden] {
   display: none;
 }
 
@@ -839,6 +856,28 @@ a {
 
 .menu-intro p {
   margin-bottom: 0.55rem;
+}
+
+.order-ahead-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  margin: 0 0 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--cream);
+  border-left: 4px solid var(--red);
+}
+
+.order-ahead-callout p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.order-ahead-callout .btn-primary {
+  flex: 0 0 auto;
 }
 
 .menu-intro-photo {
@@ -1646,7 +1685,12 @@ a {
   }
 
   .hero-sub {
-    margin: 1.6rem 0 1.8rem;
+    margin: 1.6rem 0 1rem;
+  }
+
+  .hero-order-ahead {
+    font-size: 1.22rem;
+    margin-bottom: 1.1rem;
   }
 
   .hero-meta {
