@@ -32,11 +32,7 @@ window.SITE = {
   mapEmbedUrl: "https://www.google.com/maps?q=3186+MT-83,+Seeley+Lake,+MT+59868&output=embed",
 
   /* ONLINE ORDERING
-     Leave this blank for now. Every Order Now button opens the phone
-     dialer so people can call to order.
-     When Square Online is ready, paste the full ordering URL
-     between the quotes, for example:
-     squareOrderUrl: "https://thebigredtrailer.square.site",
-     Every Order Now button will switch to that Square link. */
-  squareOrderUrl: ""
+     Every Order Now button opens this Square ordering page.
+     To go back to call-to-order, clear the URL so the quotes are empty. */
+  squareOrderUrl: "https://thebigredtrailer.square.site/s/order"
 };
