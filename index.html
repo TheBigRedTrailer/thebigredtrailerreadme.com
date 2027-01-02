@@ -4,34 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Big Red Trailer | Smash Burgers in Seeley Lake, MT</title>
-  <meta name="description" content="Family-run smash burgers, breakfast, and fresh-squeezed lemonade at The Big Red Trailer in Seeley Lake, Montana. Call or text (406) 250-4383. Early June to mid-September, 9am to 8pm.">
+  <meta name="description" content="Smash burgers, breakfast, and lemonade from a family food trailer in Seeley Lake, Montana. Call or text (406) 250-4383.">
   <link rel="canonical" href="https://thebigredtrailer.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Big Red Trailer | Smash Burgers in Seeley Lake, MT">
-  <meta property="og:description" content="Hand-pressed smash burgers and fresh lemonade from a little red trailer in Seeley Lake, Montana. Food worth texting your friends about.">
+  <meta property="og:description" content="Hand-pressed smash burgers and lemonade from a little red trailer in Seeley Lake, Montana. Food worth texting your friends about.">
   <meta property="og:url" content="https://thebigredtrailer.com/">
   <meta property="og:image" content="https://thebigredtrailer.com/images/hero-trailer.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="1050">
+  <meta property="og:image:alt" content="The Big Red Trailer parked under the trees, with the For the Love of Food sign and the order window open.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Big Red Trailer | Smash Burgers in Seeley Lake, MT">
-  <meta name="twitter:description" content="Hand-pressed smash burgers and fresh lemonade from a little red trailer in Seeley Lake, Montana.">
+  <meta name="twitter:description" content="Hand-pressed smash burgers and lemonade from a little red trailer in Seeley Lake, Montana.">
   <meta name="twitter:image" content="https://thebigredtrailer.com/images/hero-trailer.jpg">
-  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="images/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="/images/hero-trailer-800.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/hero-trailer.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Bebas+Neue&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FoodEstablishment",
+    "@type": "Restaurant",
     "name": "The Big Red Trailer",
     "alternateName": "For the Love of Food",
-    "description": "Family-run smash burgers, breakfast, and fresh-squeezed lemonade in Seeley Lake, Montana.",
+    "description": "Family-run smash burgers, breakfast, and lemonade in Seeley Lake, Montana.",
     "url": "https://thebigredtrailer.com/",
     "image": "https://thebigredtrailer.com/images/hero-trailer.jpg",
+    "hasMenu": "https://thebigredtrailer.com/#menu",
     "telephone": "+1-406-250-4383",
     "address": {
       "@type": "PostalAddress",
@@ -77,32 +84,35 @@
     ============================================================
   -->
   <div id="announcement-source" class="announcement-bar" data-show="true" hidden>
-    <p>Closed for the season. See you in June! Call or text <span class="announcement-phone">(406) 250-4383</span> with questions.</p>
+    <p>Closed for the season. See you in June! <a href="tel:+14062504383" data-tel>Call</a> or <a href="sms:+14062504383" data-sms>text</a> <a class="announcement-phone" href="tel:+14062504383" data-tel data-phone-display>(406) 250-4383</a> with questions.</p>
   </div>
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a class="nav-logo" href="index.html">
+      <a class="nav-logo" href="/">
         <span class="nav-logo-badge">
-          <img src="images/logo.png" alt="For the Love of Food logo" width="44" height="44">
+          <img src="/images/logo.png" alt="For the Love of Food logo" width="44" height="44">
         </span>
         <span class="nav-logo-text">
           <span class="nav-logo-main">The Big <span>Red Trailer</span></span>
           <span class="nav-logo-sub">For the Love of Food</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-      </button>
+      <div class="nav-mobile-actions">
+        <a class="nav-order-btn" href="#menu" data-order data-order-label="Order" data-closed-label="Menu">Order</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
       <div class="nav-panel" id="nav-panel">
         <ul class="nav-links">
           <li><a href="#menu">Menu</a></li>
           <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#story">Our Story</a></li>
+          <li><a href="/story.html">Our Story</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#find-us">Find Us</a></li>
-          <li><a href="story.html">Full Story</a></li>
-          <li><a class="nav-cta" href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a></li>
+          <li><a class="nav-review" href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave a Review</a></li>
+          <li><a class="nav-cta" href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a></li>
         </ul>
       </div>
     </nav>
@@ -110,37 +120,50 @@
 
   <main id="main">
     <section class="hero">
-      <img class="hero-photo" src="images/hero-trailer.jpg" alt="The Big Red Trailer parked under the trees, with the For the Love of Food sign and the order window open." width="1400" height="1050">
+      <img class="hero-photo" src="/images/hero-trailer.webp" srcset="/images/hero-trailer-800.webp 800w, /images/hero-trailer.webp 1400w" sizes="100vw" alt="The Big Red Trailer parked under the trees, with the For the Love of Food sign and the order window open." width="1400" height="1050" fetchpriority="high">
       <div class="hero-content">
-        <img class="hero-logo" src="images/logo.png" alt="" width="72" height="72">
-        <h1>The Big <span>Red Trailer</span></h1>
+        <img class="hero-logo" src="/images/logo.png" alt="" width="72" height="72">
+        <h1>
+          <span class="hero-title">The Big <span>Red Trailer</span></span>
+          <span class="hero-title-sub">Smash Burgers in Seeley Lake, MT</span>
+        </h1>
         <p class="hero-sub">Food worth texting your friends about.</p>
+        <p class="hero-lead">Smash burgers, breakfast, and lemonade from a family food trailer. Look for us in the grass next to Seeley Station on Highway 83.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a>
-          <a class="btn-outline" href="#menu">See the Menu</a>
+          <a class="btn-primary" href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a>
+          <a class="btn-outline hero-menu-link" href="#menu">See the Menu</a>
         </div>
-        <p class="hero-meta">Open daily 9am–8pm · Seeley Lake, MT-83</p>
+        <a class="hero-rating" href="#reviews">★ 5.0 on Google</a>
+        <p class="hero-meta" data-season-status>Closed for winter · Back in June 2027 · Seeley Lake, MT-83</p>
       </div>
     </section>
 
     <section class="quick-info" aria-label="Hours, location, and phone">
-      <div class="wrap quick-info-grid">
-        <div class="quick-info-item">
-          <h2 class="quick-info-label">Hours</h2>
-          <p>9am–8pm daily</p>
-          <p>Early June to mid-September</p>
-          <p class="quick-info-note">Sometimes closed on a Tue or Wed.</p>
+      <div class="wrap">
+        <div class="quick-info-grid">
+          <div class="quick-info-item">
+            <p class="quick-info-label">Hours</p>
+            <p>9am–8pm daily</p>
+            <p>Early June to mid-September</p>
+            <p class="quick-info-note">Sometimes closed on a Tue or Wed.</p>
+          </div>
+          <div class="quick-info-item">
+            <p class="quick-info-label">Find us</p>
+            <p>3186 MT-83, Seeley Lake</p>
+            <p class="quick-info-note">In the grass right next to Seeley Station.</p>
+          </div>
+          <div class="quick-info-item">
+            <p class="quick-info-label">Call or text</p>
+            <p><a href="tel:+14062504383" data-tel data-phone-display>(406) 250-4383</a></p>
+          </div>
         </div>
-        <div class="quick-info-item">
-          <h2 class="quick-info-label">Find us</h2>
-          <p>3186 MT-83, Seeley Lake</p>
-          <p class="quick-info-note">In the grass right next to Seeley Station.</p>
-          <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3186+MT-83%2C+Seeley+Lake%2C+MT+59868" data-directions target="_blank" rel="noopener noreferrer">Directions</a></p>
-        </div>
-        <div class="quick-info-item">
-          <h2 class="quick-info-label">Call or text</h2>
-          <p><a href="tel:+14062504383" data-tel data-phone-display>(406) 250-4383</a></p>
-          <p class="quick-info-links"><a href="tel:+14062504383" data-tel>Call</a> · <a href="sms:+14062504383" data-sms>Text</a></p>
+        <div class="quick-info-actions">
+          <a class="btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=3186+MT-83%2C+Seeley+Lake%2C+MT+59868" data-directions target="_blank" rel="noopener noreferrer">Directions</a>
+          <div class="call-text-group">
+            <span>Call / Text</span>
+            <a href="tel:+14062504383" data-tel>Call</a>
+            <a href="sms:+14062504383" data-sms>Text</a>
+          </div>
         </div>
       </div>
     </section>
@@ -149,25 +172,31 @@
       <div class="wrap">
         <div class="section-label">What We're Serving</div>
         <h2>The menu</h2>
-        <p class="sub-note">*Subject to change — Jacob had an idea at 2am. You're welcome.</p>
-        <div class="section-order">
-          <a class="btn-primary" href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a>
+        <div class="menu-intro">
+          <div>
+            <p>Substitutions are welcome.</p>
+            <p>Big group? <a href="tel:+14062504383" data-tel>Call</a> or <a href="sms:+14062504383" data-sms>text</a> ahead and we'll have it ready.</p>
+            <p class="sub-note">*Subject to change — Jacob had an idea at 2am. You're welcome.</p>
+            <div class="section-order">
+              <a class="btn-primary" href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a>
+            </div>
+          </div>
+          <img class="menu-intro-photo" src="/images/food/burger-jalapeno.webp" alt="Smash burger with jalapeños, tomato, onion, and melted cheese" width="605" height="454" loading="lazy">
         </div>
 
-        <div class="menu-category">
+        <nav class="menu-jumps" aria-label="Menu categories">
+          <a href="#burgers">Burgers</a>
+          <span aria-hidden="true">·</span>
+          <a href="#tacos-breakfast">Tacos &amp; Breakfast</a>
+          <span aria-hidden="true">·</span>
+          <a href="#drinks">Drinks</a>
+        </nav>
+
+        <div class="menu-category" id="burgers">
           <div class="menu-category-header">
-            <div class="menu-category-title">Burgers</div>
+            <h3 class="menu-category-title">Burgers</h3>
             <div class="menu-category-line"></div>
             <div class="menu-category-count">Hand-pressed smash burgers · cooked to order</div>
-          </div>
-
-          <div class="menu-addon-bar">
-            <div class="menu-addon-label">Free add-ons on any specialty burger</div>
-            <div class="menu-addon-item">Lettuce · Tomato · Onion</div>
-          </div>
-          <div class="menu-addon-bar">
-            <div class="menu-addon-label">Make any burger a salad</div>
-            <div class="menu-addon-item">Ranch · Blue Cheese · Huckleberry Vinaigrette</div>
           </div>
 
           <div class="menu-grid">
@@ -215,19 +244,17 @@
             </article>
           </div>
 
-          <div class="menu-addon-bar">
-            <div class="menu-addon-label">Make it a combo</div>
-            <div class="menu-addon-item">Chips &amp; a Drink <span>+$3</span></div>
-          </div>
-          <div class="menu-addon-bar">
-            <div class="menu-addon-label">Extra patty</div>
-            <div class="menu-addon-item">Double <span>+$3</span> · Triple <span>+$6</span></div>
+          <div class="menu-extras">
+            <p><strong>Free add-ons</strong> Lettuce · Tomato · Onion</p>
+            <p><strong>Make any burger a salad</strong> Ranch · Blue Cheese · Huckleberry Vinaigrette</p>
+            <p><strong>Combo</strong> Chips &amp; a Drink <span>+$3</span></p>
+            <p><strong>Extra patty</strong> Double <span>+$3</span> · Triple <span>+$6</span></p>
           </div>
         </div>
 
-        <div class="menu-category">
+        <div class="menu-category" id="tacos-breakfast">
           <div class="menu-category-header">
-            <div class="menu-category-title">Tacos &amp; Breakfast</div>
+            <h3 class="menu-category-title">Tacos &amp; Breakfast</h3>
             <div class="menu-category-line"></div>
             <div class="menu-category-count">Slow-cooked pork and our breakfast croissant</div>
           </div>
@@ -249,11 +276,11 @@
           </div>
         </div>
 
-        <div class="menu-category">
+        <div class="menu-category" id="drinks">
           <div class="menu-category-header">
-            <div class="menu-category-title">Fresh Squeezed Lemonade</div>
+            <h3 class="menu-category-title">Drinks</h3>
             <div class="menu-category-line"></div>
-            <div class="menu-category-count">Squeezed by hand · $10 per quart</div>
+            <div class="menu-category-count">Lemonade by the quart, plus tea, soda, and water</div>
           </div>
           <div class="menu-grid menu-grid--single">
             <article class="menu-item" data-square-item="Fresh Squeezed Lemonade">
@@ -268,57 +295,15 @@
               <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Fresh Squeezed Lemonade">Order →</a>
             </article>
           </div>
-        </div>
-
-        <div class="menu-category">
-          <div class="menu-category-header">
-            <div class="menu-category-title">Drinks</div>
-            <div class="menu-category-line"></div>
-            <div class="menu-category-count">Pair with anything on the menu</div>
-          </div>
-          <div class="drinks-grid">
-            <div class="drink-item" data-square-item="Unsweet Tea">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Unsweet Tea</div>
-              <div class="drink-note">Bright, clean, no frills.</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Unsweet Tea">Order →</a>
-            </div>
-            <div class="drink-item" data-square-item="Sweet Tea">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Sweet Tea</div>
-              <div class="drink-note">The way it's supposed to be made.</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Sweet Tea">Order →</a>
-            </div>
-            <div class="drink-item" data-square-item="Flavored Iced Tea">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Flavored Iced Tea</div>
-              <div class="drink-note">Peach · Mango · Huckleberry</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Flavored Iced Tea">Order →</a>
-            </div>
-            <div class="drink-item" data-square-item="Soda">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Soda</div>
-              <div class="drink-note">Whatever's in the cooler today.</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Soda">Order →</a>
-            </div>
-            <div class="drink-item" data-square-item="Water">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Water</div>
-              <div class="drink-note">Cold, bottled, and we won't judge you.</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Water">Order →</a>
-            </div>
-            <div class="drink-item" data-square-item="Carbonated Water">
-              <div class="drink-price">$2</div>
-              <div class="drink-name">Carbonated Water</div>
-              <div class="drink-note">Bubbles, no sugar, no apologies.</div>
-              <a class="menu-item-link" data-square-link href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer" aria-label="Order Carbonated Water">Order →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="menu-order">
-          <p>Substitutions are welcome.</p>
-          <a class="btn-primary" href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a>
+          <ul class="drink-list">
+            <li><span class="drink-name">Unsweet Tea</span><span class="drink-price">$2</span></li>
+            <li><span class="drink-name">Sweet Tea</span><span class="drink-price">$2</span></li>
+            <li><span class="drink-name">Flavored Iced Tea</span><span class="drink-note">Peach · Mango · Huckleberry</span><span class="drink-price">$2</span></li>
+            <li><span class="drink-name">Soda</span><span class="drink-note">Whatever's in the cooler today.</span><span class="drink-price">$2</span></li>
+            <li><span class="drink-name">Water</span><span class="drink-price">$2</span></li>
+            <li><span class="drink-name">Carbonated Water</span><span class="drink-note">Bubbles, no sugar.</span><span class="drink-price">$2</span></li>
+          </ul>
+          <a class="menu-item-link drinks-order" data-drinks-order href="https://thebigredtrailer.square.site/s/order" target="_blank" rel="noopener noreferrer">Order drinks →</a>
         </div>
       </div>
     </section>
@@ -327,9 +312,9 @@
       <div class="wrap">
         <div class="section-label" id="food-photos-heading">Fresh off the flat top</div>
         <div class="food-strip">
-          <img src="images/food/burger-slaw.webp" alt="Smash burger from The Big Red Trailer" width="675" height="900" loading="lazy">
-          <img src="images/food/burger-jalapeno.webp" alt="Smash burger from The Big Red Trailer" width="675" height="900" loading="lazy">
-          <img src="images/food/burger-bbq.webp" alt="Smash burger from The Big Red Trailer" width="675" height="900" loading="lazy">
+          <img src="/images/food/burger-slaw.webp" alt="Smash burger with slaw, pickles, tomato, and lettuce" width="600" height="450" loading="lazy">
+          <img src="/images/food/burger-jalapeno.webp" alt="Smash burger with jalapeños, tomato, onion, and melted cheese" width="605" height="454" loading="lazy">
+          <img src="/images/food/burger-bbq.webp" alt="Double-stack BBQ burger with melted cheese and sauce" width="570" height="428" loading="lazy">
         </div>
       </div>
     </section>
@@ -344,6 +329,11 @@
         <h2>What our customers <em>say</em></h2>
         <p class="reviews-rating">5.0 stars on Google</p>
         <p class="reviews-google-name">On Google we're listed as <span data-google-name>For the Love of Food Trailer</span>.</p>
+
+        <div class="reviews-cta">
+          <a class="btn-review" href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave us a Google review</a>
+          <p>Ate with us? Tell us how it went on Google. It really helps a small family trailer.</p>
+        </div>
 
         <div class="review-grid">
           <article class="review-card">
@@ -361,15 +351,9 @@
             <p class="review-text">Absolutely amazing burgers!! We were just driving through to Glacier National Park and were starving. They were closing, but they reopened just for us! Super amazing family, and truly fabulous burgers!</p>
             <p class="review-name">Joshua V.</p>
           </article>
-          <!-- Kept for later, not shown:
-          Daniel A. — Incredible burgers and friendly service. This was our favorite spot on our family road trip to GNP. So good, we stopped again on our way out.
-          Lisl F. — We stopped here for lunch passing through town on a roadtrip. The burgers were phenomenal and the staff was incredibly friendly!
-          Mariam D. — Genuinely one of the best most flavorful burgers I've ever had!
-          -->
         </div>
 
         <div class="reviews-foot">
-          <a class="btn-review" href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave us a Google review</a>
           <a class="reviews-all" href="https://www.google.com/maps?cid=14059942421423517670" data-review-read target="_blank" rel="noopener noreferrer">Read all our reviews on Google</a>
         </div>
       </div>
@@ -382,7 +366,7 @@
         <div class="story-blurb">
           <p>Every burger is hand-pressed. Every sauce is made from scratch. Every recipe is tested and re-tested until it's right — and then tweaked again next week, because there's always a better version.</p>
           <p>Two siblings, one trailer, and a kitchen full of people who care. We make smash burgers in Seeley Lake, Montana, and we do it for the love of food.</p>
-          <a href="story.html" class="hook-link">Read the full story →</a>
+          <a href="/story.html" class="hook-link">Read the full story →</a>
         </div>
 
         <div class="section-label" id="team">The People Behind It</div>
@@ -391,56 +375,61 @@
         <div class="team-grid">
           <article class="team-card">
             <div class="team-avatar">
-              <img src="images/team/jacob.webp" alt="Illustrated cartoon of Jacob, The Mastermind" width="400" height="400" loading="lazy">
+              <img src="/images/team/jacob.webp" alt="Illustrated cartoon of Jacob, The Mastermind" width="400" height="400" loading="lazy">
             </div>
             <h3 class="team-name">Jacob</h3>
             <div class="team-role">The Mastermind · Co-Founder</div>
-            <p class="team-bio">"Will add 12 items to the menu overnight and feel no remorse. In the kitchen, he's genuinely terrifying in the best possible way."</p>
+            <p class="team-bio team-bio-full">Will add 12 items to the menu overnight and feel no remorse. In the kitchen, he's genuinely terrifying in the best possible way.</p>
+            <p class="team-bio team-bio-short">Adds to the menu overnight. Intense in the kitchen, in the best way.</p>
           </article>
           <article class="team-card">
             <div class="team-avatar">
-              <img src="images/team/charity.webp" alt="Illustrated cartoon of Charity, The Idea Lady" width="400" height="400" loading="lazy">
+              <img src="/images/team/charity.webp" alt="Illustrated cartoon of Charity, The Idea Lady" width="400" height="400" loading="lazy">
             </div>
             <h3 class="team-name">Charity</h3>
             <div class="team-role">The Idea Lady · Co-Founder</div>
-            <p class="team-bio">"Constantly improving the recipes. Rarely remembers exactly how. Mama brain is real — but the food still somehow slaps."</p>
+            <p class="team-bio team-bio-full">Constantly improving the recipes. Rarely remembers exactly how. Mama brain is real — but the food still somehow slaps.</p>
+            <p class="team-bio team-bio-short">Always improving the recipes. The food still slaps.</p>
           </article>
           <article class="team-card">
             <div class="team-avatar">
-              <img src="images/team/rose.webp" alt="Illustrated cartoon of Rose, The Steady" width="400" height="400" loading="lazy">
+              <img src="/images/team/rose.webp" alt="Illustrated cartoon of Rose, The Steady" width="400" height="400" loading="lazy">
             </div>
             <h3 class="team-name">Rose</h3>
             <div class="team-role">The Steady · Operations</div>
-            <p class="team-bio">"The planner. Shows up every day and makes it happen. Quiet — but absolutely not mild. The reason any of this actually runs."</p>
+            <p class="team-bio team-bio-full">The planner. Shows up every day and makes it happen. Quiet — but absolutely not mild. The reason any of this actually runs.</p>
+            <p class="team-bio team-bio-short">The planner who shows up and makes it happen.</p>
           </article>
           <article class="team-card">
             <div class="team-avatar">
-              <img src="images/team/mario.webp" alt="Illustrated cartoon of Mario, The Rock" width="400" height="400" loading="lazy">
+              <img src="/images/team/mario.webp" alt="Illustrated cartoon of Mario, The Rock" width="400" height="400" loading="lazy">
             </div>
             <h3 class="team-name">Mario</h3>
             <div class="team-role">The Rock · Logistics</div>
-            <p class="team-bio">"Makes the grocery runs for Jacob's 2am additions. Brings the team back down from cloud nine. The northerner steady we didn't know we needed."</p>
+            <p class="team-bio team-bio-full">Makes the grocery runs for Jacob's 2am additions. Brings the team back down from cloud nine. The northerner steady we didn't know we needed.</p>
+            <p class="team-bio team-bio-short">Grocery runs, and the steady hand the team needs.</p>
           </article>
           <article class="team-card">
             <div class="team-avatar">
-              <img src="images/team/hannah.webp" alt="Illustrated cartoon of Hannah, The Connector" width="400" height="400" loading="lazy">
+              <img src="/images/team/hannah.webp" alt="Illustrated cartoon of Hannah, The Connector" width="400" height="400" loading="lazy">
             </div>
             <h3 class="team-name">Hannah</h3>
             <div class="team-role">The Connector · Marketing &amp; Window</div>
-            <p class="team-bio">"Studies marketing for fun. Can't stop writing. You'll find her at the window, genuinely wanting to hear your story. Also: champion veggie chopper."</p>
+            <p class="team-bio team-bio-full">Studies marketing for fun. Can't stop writing. You'll find her at the window, genuinely wanting to hear your story. Also: champion veggie chopper.</p>
+            <p class="team-bio team-bio-short">At the window, glad to hear your story.</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="faq section" id="faq">
-      <div class="wrap">
+      <div class="wrap faq-wrap">
         <div class="section-label">Good to Know</div>
         <h2>Questions we <em>hear a lot</em></h2>
         <div class="faq-list">
           <details>
             <summary>What are your hours, and when are you open?</summary>
-            <p>We're open 9am to 8pm daily, early June through mid-September. Every now and then we close a Tuesday or Wednesday, so if you're making a special trip, give us a call or text.</p>
+            <p>We're open 9am to 8pm daily, early June through mid-September. Every now and then we close a Tuesday or Wednesday, so if you're making a special trip, give us a <a href="tel:+14062504383" data-tel>call</a> or <a href="sms:+14062504383" data-sms>text</a>.</p>
           </details>
           <details>
             <summary>Where are you?</summary>
@@ -460,7 +449,7 @@
           </details>
           <details>
             <summary>Can you handle a big group order?</summary>
-            <p>Yes. Big group orders are welcome. Call or text ahead so we can take good care of you.</p>
+            <p>Yes. Big group orders are welcome. <a href="tel:+14062504383" data-tel>Call</a> or <a href="sms:+14062504383" data-sms>text</a> ahead so we can take good care of you.</p>
           </details>
           <details>
             <summary>What payments do you take?</summary>
@@ -468,7 +457,7 @@
           </details>
           <details>
             <summary>Do you cater or do private events?</summary>
-            <p>We do. For catering and private events, call or text us and we'll talk it through.</p>
+            <p>We do. For catering and private events, <a href="tel:+14062504383" data-tel>call</a> or <a href="sms:+14062504383" data-sms>text</a> us and we'll talk it through.</p>
           </details>
           <details>
             <summary>Are you open in winter?</summary>
@@ -491,12 +480,24 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
+        <div class="find-us-details">
+          <p data-address>3186 MT State Highway 83 N, Seeley Lake, MT 59868</p>
+          <p>In the grass right next to Seeley Station</p>
+          <div class="find-us-actions">
+            <a class="btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=3186+MT-83%2C+Seeley+Lake%2C+MT+59868" data-directions target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <div class="call-text-group">
+              <span>Call / Text</span>
+              <a href="tel:+14062504383" data-tel>Call</a>
+              <a href="sms:+14062504383" data-sms>Text</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-logo"><a href="index.html">The Big <span>Red Trailer</span></a></div>
+    <div class="footer-logo"><a href="/">The Big <span>Red Trailer</span></a></div>
     <p class="footer-tagline">For the Love of Food · Seeley Lake, Montana</p>
     <div class="footer-contact">
       <div data-address>3186 MT State Highway 83 N, Seeley Lake, MT 59868</div>
@@ -505,16 +506,16 @@
       <div>It's all done for the love of food.</div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html#menu">Menu</a>
-      <a href="story.html">Our Story</a>
-      <a href="index.html#find-us">Find Us</a>
-      <a href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a>
+      <a href="/#menu">Menu</a>
+      <a href="/story.html">Our Story</a>
+      <a href="/#find-us">Find Us</a>
+      <a href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave a Review</a>
+      <a href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a>
     </nav>
-    <!-- Social links will go here later, once Instagram and Facebook are ready. No placeholder links for now. -->
     <p class="footer-copy">© 2027 The Big Red Trailer · For the Love of Food · Great Falls born, Seeley made.</p>
   </footer>
 
-  <script src="js/site-config.js"></script>
-  <script src="js/site.js"></script>
+  <script src="/js/site-config.js"></script>
+  <script src="/js/site.js"></script>
 </body>
 </html>

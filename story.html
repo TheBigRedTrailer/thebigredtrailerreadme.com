@@ -4,25 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Story | The Big Red Trailer in Seeley Lake, MT</title>
-  <meta name="description" content="The story of The Big Red Trailer: two siblings, a custom-built trailer, Great Falls, and smash burgers in Seeley Lake, Montana. It's all done for the love of food.">
+  <meta name="description" content="The story of The Big Red Trailer: two siblings, a custom-built trailer, Great Falls, and smash burgers in Seeley Lake.">
   <link rel="canonical" href="https://thebigredtrailer.com/story.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Our Story | The Big Red Trailer in Seeley Lake, MT">
   <meta property="og:description" content="Where the obsession started: the kitchen years, the trailer, Great Falls, and the return to Seeley Lake.">
   <meta property="og:url" content="https://thebigredtrailer.com/story.html">
   <meta property="og:image" content="https://thebigredtrailer.com/images/hero-trailer.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="1050">
+  <meta property="og:image:alt" content="The Big Red Trailer parked under the trees, with the For the Love of Food sign and the order window open.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Our Story | The Big Red Trailer in Seeley Lake, MT">
   <meta name="twitter:description" content="The story behind The Big Red Trailer and smash burgers in Seeley Lake, Montana.">
   <meta name="twitter:image" content="https://thebigredtrailer.com/images/hero-trailer.jpg">
-  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="images/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Bebas+Neue&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,27 +36,30 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a class="nav-logo" href="index.html">
+      <a class="nav-logo" href="/">
         <span class="nav-logo-badge">
-          <img src="images/logo.png" alt="For the Love of Food logo" width="44" height="44">
+          <img src="/images/logo.png" alt="For the Love of Food logo" width="44" height="44">
         </span>
         <span class="nav-logo-text">
           <span class="nav-logo-main">The Big <span>Red Trailer</span></span>
           <span class="nav-logo-sub">For the Love of Food</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-      </button>
+      <div class="nav-mobile-actions">
+        <a class="nav-order-btn" href="/#menu" data-order data-order-label="Order" data-closed-label="Menu">Order</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
       <div class="nav-panel" id="nav-panel">
         <ul class="nav-links">
-          <li><a href="index.html#menu">Menu</a></li>
-          <li><a href="index.html#reviews">Reviews</a></li>
-          <li><a href="index.html#story">Our Story</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="index.html#find-us">Find Us</a></li>
-          <li><a href="story.html" aria-current="page">Full Story</a></li>
-          <li><a class="nav-cta" href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a></li>
+          <li><a href="/#menu">Menu</a></li>
+          <li><a href="/#reviews">Reviews</a></li>
+          <li><a href="/story.html" aria-current="page">Our Story</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#find-us">Find Us</a></li>
+          <li><a class="nav-review" href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave a Review</a></li>
+          <li><a class="nav-cta" href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a></li>
         </ul>
       </div>
     </nav>
@@ -98,15 +105,15 @@
         </div>
 
         <div class="story-actions">
-          <a href="index.html#menu" class="btn-outline-dark">See the Menu</a>
-          <a href="tel:+14062504383" class="btn-primary" data-tel data-order data-order-label>Order Now</a>
+          <a href="/#menu" class="btn-outline-dark">See the Menu</a>
+          <a href="tel:+14062504383" class="btn-primary" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-logo"><a href="index.html">The Big <span>Red Trailer</span></a></div>
+    <div class="footer-logo"><a href="/">The Big <span>Red Trailer</span></a></div>
     <p class="footer-tagline">For the Love of Food · Seeley Lake, Montana</p>
     <div class="footer-contact">
       <div data-address>3186 MT State Highway 83 N, Seeley Lake, MT 59868</div>
@@ -115,16 +122,17 @@
       <div>It's all done for the love of food.</div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html#menu">Menu</a>
-      <a href="story.html">Our Story</a>
-      <a href="index.html#find-us">Find Us</a>
-      <a href="tel:+14062504383" data-tel data-order data-order-label>Order Now</a>
+      <a href="/#menu">Menu</a>
+      <a href="/story.html">Our Story</a>
+      <a href="/#find-us">Find Us</a>
+      <a href="https://www.google.com/maps?cid=14059942421423517670" data-review-leave target="_blank" rel="noopener noreferrer">Leave a Review</a>
+      <a href="tel:+14062504383" data-tel data-order data-order-label="Order Now" data-closed-label="See the Menu">Order Now</a>
     </nav>
     <!-- Social links will go here later, once Instagram and Facebook are ready. No placeholder links for now. -->
     <p class="footer-copy">© 2027 The Big Red Trailer · For the Love of Food · Great Falls born, Seeley made.</p>
   </footer>
 
-  <script src="js/site-config.js"></script>
-  <script src="js/site.js"></script>
+  <script src="/js/site-config.js"></script>
+  <script src="/js/site.js"></script>
 </body>
 </html>
