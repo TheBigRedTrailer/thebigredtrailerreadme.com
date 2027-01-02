@@ -13,12 +13,12 @@ window.SITE = {
   phoneSms: "sms:+14062504383",
 
   /* Where we are, all summer */
-  address: "3186 MT-83, Seeley Lake, MT 59868",
+  address: "3186 MT State Highway 83 N, Seeley Lake, MT 59868",
   addressShort: "3186 MT-83, Seeley Lake, MT",
 
   /* Hours and season — keep these loose and easy to update */
-  hours: "9am to 9pm daily",
-  hoursNote: "We're occasionally closed a Tuesday or Wednesday.",
+  hours: "9am to 8pm daily",
+  hoursNote: "Sometimes closed on a Tue or Wed.",
   season: "Early June to mid-September",
 
   /* Google listing. Swap either URL later if you get a direct

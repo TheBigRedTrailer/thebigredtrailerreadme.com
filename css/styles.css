@@ -970,6 +970,11 @@ a {
   background: var(--white-warm);
 }
 
+.find-us-note {
+  color: var(--text-mid);
+  margin: -0.2rem 0 0.9rem;
+}
+
 .map-wrap {
   background: var(--card-bg);
   border: var(--card-border);
