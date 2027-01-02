@@ -34,5 +34,25 @@ window.SITE = {
   /* ONLINE ORDERING
      Every Order Now button opens this Square ordering page.
      To go back to call-to-order, clear the URL so the quotes are empty. */
-  squareOrderUrl: "https://thebigredtrailer.square.site/s/order"
+  squareOrderUrl: "https://thebigredtrailer.square.site/s/order",
+
+  /* Menu cards. The name must match the card title on the homepage.
+     Lemonade and the drinks open the main order page. */
+  squareItemUrls: {
+    "The Grizzly 406": "https://thebigredtrailer.square.site/product/grizzly-406/P2BRPIZCMPWWJWCLFXDZGU7A",
+    "The All-American": "https://thebigredtrailer.square.site/product/all-american/ZELAMPTZHS2TG6CJ6OBJUIMT",
+    "The Seeley Lake": "https://thebigredtrailer.square.site/product/seeley-lake/TQPCMU2QRKOX662CU26WJOFB",
+    "The Bigfoot": "https://thebigredtrailer.square.site/product/bigfoot/MJXSU5EZ335ASUCESV7HE5LO",
+    "The Lumberjack": "https://thebigredtrailer.square.site/product/lumberjack/2C5PXBUJIO2EE7KBRWGU64TC",
+    "The Littlefoot": "https://thebigredtrailer.square.site/product/littlefoot/WSVKIRWAQJF7EWXSFYK7BN5E",
+    "Big Red's Sweet Pork Tacos": "https://thebigredtrailer.square.site/product/big-red-s-sweet-pork-tacos/AAW45Y3RSUTR7OFCIBM4FAPX",
+    "Breakfast Sunrise": "https://thebigredtrailer.square.site/product/breakfast-sunrise/4VN6D4TDOBJQKC2EDQV42LEP",
+    "Fresh Squeezed Lemonade": "https://thebigredtrailer.square.site/s/order",
+    "Unsweet Tea": "https://thebigredtrailer.square.site/s/order",
+    "Sweet Tea": "https://thebigredtrailer.square.site/s/order",
+    "Flavored Iced Tea": "https://thebigredtrailer.square.site/s/order",
+    "Soda": "https://thebigredtrailer.square.site/s/order",
+    "Water": "https://thebigredtrailer.square.site/s/order",
+    "Carbonated Water": "https://thebigredtrailer.square.site/s/order"
+  }
 };

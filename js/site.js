@@ -47,6 +47,18 @@
         el.setAttribute("rel", "noopener noreferrer");
       });
     }
+
+    /* Menu cards use the per-item Square links in site-config.js. */
+    var itemUrls = site.squareItemUrls || {};
+    document.querySelectorAll("[data-square-item]").forEach(function (card) {
+      var name = card.getAttribute("data-square-item");
+      var url = itemUrls[name] || site.squareOrderUrl;
+      var link = card.querySelector("[data-square-link]");
+      if (!link || !url) return;
+      link.setAttribute("href", url);
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
   }
 
   function showAnnouncement(bar) {
