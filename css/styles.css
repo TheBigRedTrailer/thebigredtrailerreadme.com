@@ -446,7 +446,8 @@ a {
   position: relative;
   min-height: 64vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   overflow: hidden;
   color: var(--white);
 }
@@ -470,11 +471,15 @@ a {
 .hero-content {
   position: relative;
   z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
-  padding: 2.4rem 1.25rem 2.2rem;
+  padding: 2.2rem 1.25rem 1.6rem;
 }
 
 .hero h1 {
@@ -497,7 +502,7 @@ a {
 
 .hero-title-sub {
   display: block;
-  margin-top: 0.7rem;
+  margin: 0 0 0.4rem;
   font-family: "Playfair Display", "Playfair Fallback", serif;
   font-size: clamp(1.05rem, 3.4vw, 1.45rem);
   font-weight: 700;
@@ -514,13 +519,35 @@ a {
 }
 
 .hero-order-ahead {
-  max-width: 28rem;
-  margin: 0 auto 0.95rem;
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 1.15rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white);
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--white);
+  text-align: center;
+  text-decoration: none;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-order-ahead-cta {
+  display: inline-block;
+  margin-left: 0.45rem;
+  white-space: nowrap;
+}
+
+.hero-order-ahead-cta[hidden] {
+  display: none;
+}
+
+a.hero-order-ahead[href]:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -3px;
 }
 
 .hero-order-ahead[hidden],
@@ -1681,7 +1708,7 @@ a {
   }
 
   .hero-title-sub {
-    margin-top: 0.85rem;
+    margin: 0 0 0.5rem;
   }
 
   .hero-sub {
@@ -1690,7 +1717,7 @@ a {
 
   .hero-order-ahead {
     font-size: 1.22rem;
-    margin-bottom: 1.1rem;
+    padding: 0.9rem 1.5rem;
   }
 
   .hero-meta {
