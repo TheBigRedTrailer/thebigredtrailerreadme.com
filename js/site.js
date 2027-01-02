@@ -65,16 +65,30 @@
     }
 
     document.querySelectorAll("[data-order-ahead]").forEach(function (el) {
-      el.hidden = false;
-      el.textContent = closed
-        ? withMinutes(
-            site.orderAheadClosedLine,
-            "Passing through this summer? Order ahead and it'll be hot and ready in about {minutes} minutes."
-          )
-        : withMinutes(
-            site.orderAheadLine,
-            "Passing through? Order ahead and it'll be hot and ready in about {minutes} minutes."
-          );
+      var text = el.querySelector("[data-order-ahead-text]");
+      var cta = el.querySelector("[data-order-ahead-cta]");
+      if (text) {
+        text.textContent = closed
+          ? withMinutes(
+              site.orderAheadClosedLine,
+              "Passing through this summer? Order ahead and it'll be hot and ready in about {minutes} minutes."
+            )
+          : withMinutes(
+              site.orderAheadLine,
+              "Passing through? Order ahead and it'll be hot and ready in about {minutes} minutes."
+            );
+      }
+      if (closed || !site.squareOrderUrl) {
+        el.removeAttribute("href");
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+        if (cta) cta.hidden = true;
+      } else {
+        el.setAttribute("href", site.squareOrderUrl);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+        if (cta) cta.hidden = false;
+      }
     });
 
     document.querySelectorAll("[data-order-ahead-callout]").forEach(function (el) {
