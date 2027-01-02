@@ -1,6 +1,11 @@
-/* Shared site behavior: announcement bar, nav, config links. */
+/* Shared site behavior: announcement bar, nav, config links, season switch. */
 (function () {
   var site = window.SITE || {};
+  var closed = site.seasonClosed === true;
+
+  function menuHref() {
+    return document.getElementById("menu") ? "#menu" : "/#menu";
+  }
 
   function applyConfig() {
     document.querySelectorAll("[data-phone-display]").forEach(function (el) {
@@ -37,27 +42,73 @@
     document.querySelectorAll("[data-map]").forEach(function (el) {
       if (site.mapEmbedUrl) el.setAttribute("src", site.mapEmbedUrl);
     });
+  }
 
-    /* When a Square URL is added in site-config.js, every Order Now
-       button points there instead of opening the phone dialer. */
-    if (site.squareOrderUrl) {
-      document.querySelectorAll("[data-order]").forEach(function (el) {
+  function applySeason() {
+    document.body.classList.toggle("season-closed", closed);
+
+    var status = document.querySelector("[data-season-status]");
+    if (status) {
+      status.textContent = closed
+        ? "Closed for winter · " + (site.reopenText || "Back in June 2027") + " · Seeley Lake, MT-83"
+        : "Open daily 9am–8pm · Seeley Lake, MT-83";
+    }
+
+    document.querySelectorAll("[data-order]").forEach(function (el) {
+      if (closed) {
+        el.textContent = el.getAttribute("data-closed-label") || "See the Menu";
+        el.setAttribute("href", menuHref());
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+      } else if (site.squareOrderUrl) {
+        el.textContent = el.getAttribute("data-order-label") || "Order Now";
         el.setAttribute("href", site.squareOrderUrl);
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
-      });
-    }
+      }
+    });
 
-    /* Menu cards use the per-item Square links in site-config.js. */
     var itemUrls = site.squareItemUrls || {};
     document.querySelectorAll("[data-square-item]").forEach(function (card) {
       var name = card.getAttribute("data-square-item");
       var url = itemUrls[name] || site.squareOrderUrl;
       var link = card.querySelector("[data-square-link]");
-      if (!link || !url) return;
-      link.setAttribute("href", url);
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
+      if (!link) return;
+      if (closed) {
+        link.textContent = "Opens in June";
+        link.setAttribute("href", menuHref());
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+        link.setAttribute("aria-label", name + " opens in June");
+      } else if (url) {
+        link.textContent = "Order →";
+        link.setAttribute("href", url);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+        link.setAttribute("aria-label", "Order " + name);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!closed) return;
+      var link = event.target.closest("[data-square-link], [data-drinks-order]");
+      if (link) event.preventDefault();
+    });
+
+    document.querySelectorAll("[data-drinks-order]").forEach(function (link) {
+      if (closed) {
+        link.textContent = "Opens in June";
+        link.setAttribute("href", menuHref());
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+        link.setAttribute("aria-label", "Drinks open in June");
+      } else if (site.squareOrderUrl) {
+        link.textContent = "Order drinks →";
+        link.setAttribute("href", site.squareOrderUrl);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+        link.setAttribute("aria-label", "Order drinks");
+      }
     });
   }
 
@@ -79,12 +130,10 @@
       return;
     }
 
-    /* Story page: copy the announcement from the homepage so it
-       only has to be edited in one place, at the top of index.html. */
     var slot = document.getElementById("announcement-slot");
     if (!slot) return;
 
-    fetch("index.html")
+    fetch("/index.html")
       .then(function (res) { return res.text(); })
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
@@ -92,10 +141,9 @@
         if (!source) return;
         slot.replaceWith(source);
         showAnnouncement(source);
+        applyConfig();
       })
-      .catch(function () {
-        /* If the homepage cannot be read, leave the bar hidden. */
-      });
+      .catch(function () {});
   }
 
   function setupNav() {
@@ -103,20 +151,32 @@
     var panel = document.getElementById("nav-panel");
     if (!toggle || !panel) return;
 
-    toggle.addEventListener("click", function () {
-      var open = panel.classList.toggle("is-open");
+    function setOpen(open) {
+      panel.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!panel.classList.contains("is-open"));
     });
 
     panel.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        panel.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+        setOpen(false);
       });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && panel.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
   }
 
   applyConfig();
+  applySeason();
   setupAnnouncement();
   setupNav();
 })();

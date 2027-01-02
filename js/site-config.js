@@ -1,6 +1,6 @@
 /* ============================================================
    SITE SETTINGS — edit this one file for phone, hours, season,
-   Google review links, and (later) the Square ordering URL.
+   Google review links, and the Square ordering URLs.
 
    After you change something here, save the file and refresh
    the website. Both pages read these settings.
@@ -21,6 +21,14 @@ window.SITE = {
   hoursNote: "Sometimes closed on a Tue or Wed.",
   season: "Early June to mid-September",
 
+  /* OFF-SEASON SWITCH
+     true  = closed for winter. Order buttons become "See the Menu",
+             menu cards say "Opens in June" and do not open Square.
+     false = open for the season. Order buttons and Square links come back.
+     On opening day, set seasonClosed to false and save this file. */
+  seasonClosed: true,
+  reopenText: "Back in June 2027",
+
   /* Google listing. Swap either URL later if you get a direct
      "write a review" link. Keep them in this one place. */
   googleReviewsUrl: "https://www.google.com/maps?cid=14059942421423517670",
@@ -32,12 +40,13 @@ window.SITE = {
   mapEmbedUrl: "https://www.google.com/maps?q=3186+MT-83,+Seeley+Lake,+MT+59868&output=embed",
 
   /* ONLINE ORDERING
-     Every Order Now button opens this Square ordering page.
-     To go back to call-to-order, clear the URL so the quotes are empty. */
+     Every Order Now button opens this Square ordering page while
+     seasonClosed is false. Kept here for opening day. */
   squareOrderUrl: "https://thebigredtrailer.square.site/s/order",
 
   /* Menu cards. The name must match the card title on the homepage.
-     Lemonade and the drinks open the main order page. */
+     Lemonade and the drinks open the main order page.
+     These URLs stay here while the trailer is closed. */
   squareItemUrls: {
     "The Grizzly 406": "https://thebigredtrailer.square.site/product/grizzly-406/P2BRPIZCMPWWJWCLFXDZGU7A",
     "The All-American": "https://thebigredtrailer.square.site/product/all-american/ZELAMPTZHS2TG6CJ6OBJUIMT",
