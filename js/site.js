@@ -38,14 +38,13 @@
       if (site.mapEmbedUrl) el.setAttribute("src", site.mapEmbedUrl);
     });
 
-    /* When a Square URL is added in site-config.js, order buttons
-       point there instead of opening the phone dialer / messages. */
+    /* When a Square URL is added in site-config.js, every Order Now
+       button points there instead of opening the phone dialer. */
     if (site.squareOrderUrl) {
       document.querySelectorAll("[data-order]").forEach(function (el) {
         el.setAttribute("href", site.squareOrderUrl);
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
-        el.textContent = "Order online";
       });
     }
   }
